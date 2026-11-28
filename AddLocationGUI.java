@@ -4,6 +4,8 @@
  */
 package foodshare.FoodBank;
 
+import foodshare.FoodShareTheme;
+
 /**
  *
  * @author Nadia Rahamn
@@ -12,12 +14,24 @@ package foodshare.FoodBank;
 public class AddLocationGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddLocationGUI.class.getName());
+    
+    //Manager object used to access locations and file operations
+    private FoodBankManager manager;
 
     /**
      * Creates new form AddLocationGUI
      */
-    public AddLocationGUI() {
+    //default constructor
+    //Receives the manager object so all GUIs share the same data
+    public AddLocationGUI(FoodBankManager manager) {
         initComponents();
+        setLocationRelativeTo(null);
+        this.manager = manager;
+    
+    // apply theme and style
+    FoodShareTheme.apply(this);
+    FoodShareTheme.styleTitle(titleLbl);
+    FoodShareTheme.styleSecondary(backBtn);
     }
 
     /**
@@ -37,7 +51,7 @@ public class AddLocationGUI extends javax.swing.JFrame {
         openingHoursJl = new javax.swing.JLabel();
         locationTypeJl = new javax.swing.JLabel();
         locationIdTxt = new javax.swing.JTextField();
-        LocationNameTxt = new javax.swing.JTextField();
+        locationNameTxt = new javax.swing.JTextField();
         addressTxt = new javax.swing.JTextField();
         areaTxt = new javax.swing.JTextField();
         openingHoursTxt = new javax.swing.JTextField();
@@ -64,11 +78,15 @@ public class AddLocationGUI extends javax.swing.JFrame {
         addressTxt.addActionListener(this::addressTxtActionPerformed);
 
         titleLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        titleLbl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLbl.setText("Add Location");
+        titleLbl.setToolTipText("");
 
+        buttonGroup1.add(foodBankRadio);
         foodBankRadio.setText("Food Bank");
         foodBankRadio.addActionListener(this::foodBankRadioActionPerformed);
 
+        buttonGroup1.add(communityFridgeRadio);
         communityFridgeRadio.setText("Community Fridge");
         communityFridgeRadio.addActionListener(this::communityFridgeRadioActionPerformed);
 
@@ -83,50 +101,39 @@ public class AddLocationGUI extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(176, 176, 176)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(locationIdTxt)
-                            .addComponent(titleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, 118, Short.MAX_VALUE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(LocationNameTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(addressTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(areaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(openingHoursTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-            .addGroup(layout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(openingHoursJl, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(343, 343, 343))
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(12, 12, 12)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(locationTypeJl, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(areaJl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(addressJl, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(locationIdJl, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(locationNameJl, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(6, 6, 6)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(communityFridgeRadio, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(foodBankRadio, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                            .addComponent(communityFridgeRadio, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(foodBankRadio, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(backBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(saveBtn)
-                        .addGap(32, 32, 32))))
+                        .addGap(8, 8, 8)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(backBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(saveBtn)
+                                .addGap(32, 32, 32))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(areaJl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(locationIdJl, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(locationNameJl, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(addressJl, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(openingHoursJl, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(locationTypeJl, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(47, 47, 47)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(locationIdTxt, javax.swing.GroupLayout.DEFAULT_SIZE, 230, Short.MAX_VALUE)
+                                    .addComponent(locationNameTxt)
+                                    .addComponent(addressTxt)
+                                    .addComponent(areaTxt)
+                                    .addComponent(openingHoursTxt))
+                                .addContainerGap(58, Short.MAX_VALUE))))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,19 +147,19 @@ public class AddLocationGUI extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(locationNameJl)
-                    .addComponent(LocationNameTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(locationNameTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(addressJl)
                     .addComponent(addressTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(areaJl)
-                    .addComponent(areaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(areaTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(areaJl))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(openingHoursJl)
-                    .addComponent(openingHoursTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(openingHoursTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(openingHoursJl))
                 .addGap(18, 18, 18)
                 .addComponent(locationTypeJl)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -184,14 +191,60 @@ public class AddLocationGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }                                                    
 
+    //save location button
     private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {                                        
         // TODO add your handling code here:
-        javax.swing.JOptionPane.showMessageDialog(this,"Save functionality will be available in Checkpoint 3.");
+        
+        // Validation
+        // Ensures all required fields have been completed
+        String locationId = locationIdTxt.getText().trim();
+        String name = locationNameTxt.getText().trim();
+        String address = addressTxt.getText().trim();
+        String area = areaTxt.getText().trim();
+        String openingHours = openingHoursTxt.getText().trim();
+        
+        //validation input fields
+        if(locationId.isEmpty() ||
+                name.isEmpty() ||
+                address.isEmpty() ||
+                area.isEmpty() ||
+                openingHours.isEmpty()
+                ) {
+            javax.swing.JOptionPane.showMessageDialog(this,"Please complete all fields.");
+            return;
+        }
+        
+        //create Food Bank object and add it to the ArrayList
+        if (foodBankRadio.isSelected()){
+            FoodBank bank = new FoodBank(0,"Manager", locationId, name, address, openingHours, area);
+            manager.addLocation(bank);
+            
+            
+         //create community fridge object and add it to the ArrayList
+        } else if (communityFridgeRadio.isSelected()){
+            CommunityFridge fridge = new CommunityFridge(0, 100, locationId, name, address, openingHours, area);
+            manager.addLocation(fridge);
+        } else {
+            // no location type selected
+            javax.swing.JOptionPane.showMessageDialog(this,"Please select a location type.");
+            return;
+        }
+        // display successful message
+        javax.swing.JOptionPane.showMessageDialog(this,"Location Added Successfully!");
+        
+        //clear form fields ready for the next entry
+        locationIdTxt.setText("");
+        locationNameTxt.setText("");
+        addressTxt.setText("");
+        areaTxt.setText("");
+        openingHoursTxt.setText("");
+        buttonGroup1.clearSelection(); //clear radio button seletion
     }                                       
 
+    //return to the Food Bank menu
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {                                        
         // TODO add your handling code here:
-        new FoodBankMenuGUI().setVisible(true);
+        new FoodBankMenuGUI(manager).setVisible(true);
         this.dispose();
     }                                       
 
@@ -217,11 +270,10 @@ public class AddLocationGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new AddLocationGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new AddLocationGUI(new FoodBankManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify                     
-    private javax.swing.JTextField LocationNameTxt;
     private javax.swing.JLabel addressJl;
     private javax.swing.JTextField addressTxt;
     private javax.swing.JLabel areaJl;
@@ -233,14 +285,11 @@ public class AddLocationGUI extends javax.swing.JFrame {
     private javax.swing.JLabel locationIdJl;
     private javax.swing.JTextField locationIdTxt;
     private javax.swing.JLabel locationNameJl;
+    private javax.swing.JTextField locationNameTxt;
     private javax.swing.JLabel locationTypeJl;
     private javax.swing.JLabel openingHoursJl;
     private javax.swing.JTextField openingHoursTxt;
     private javax.swing.JButton saveBtn;
     private javax.swing.JLabel titleLbl;
     // End of variables declaration                   
-}
-
-    private javax.swing.JLabel titleLbl;
-    // End of variables declaration//GEN-END:variables
 }
