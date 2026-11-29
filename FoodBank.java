@@ -18,14 +18,14 @@ public class FoodBank extends Location{
     public FoodBank() {
     }
 
-    //constructor
-    public FoodBank(int StockLevel, String managerName, String locationId, String name, String address, String openingHours, String area) {
+    //Parameterized constructor
+    public FoodBank(int stockLevel, String managerName, String locationId, String name, String address, String openingHours, String area) {
         super(locationId, name, address, openingHours, area);
-        this.stockLevel = StockLevel;
+        this.stockLevel = stockLevel;
         this.managerName = managerName;
     }
 
-    //setter and getter
+    //setters and getters
     public int getStockLevel() {
         return stockLevel;
     }
@@ -59,12 +59,12 @@ public class FoodBank extends Location{
         return "Stock Level: " + stockLevel;
     }
     
-    //low stock waring
+    //check if stock is low
     public boolean lowStockAlert() {
         return stockLevel < 20;
     }
 
-    //display food bank details
+    //display Food Bank details
     @Override
     public String toString() {
         return super.toString() + "stockLevel=" + stockLevel + ", managerName=" + managerName;
