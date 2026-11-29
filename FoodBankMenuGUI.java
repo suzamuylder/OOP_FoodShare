@@ -32,6 +32,7 @@ public class FoodBankMenuGUI extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         this.manager = manager;
         
+        //theme and style
         FoodShareTheme.apply(this);
         FoodShareTheme.styleTitle(titleLbl);
         FoodShareTheme.styleSecondary(backBtn);
