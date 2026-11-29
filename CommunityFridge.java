@@ -4,6 +4,8 @@
  */
 package foodshare.FoodBank;
 
+import foodshare.FoodShareTheme;
+
 /**
  *
  * @author Nadia Rahman
@@ -18,14 +20,14 @@ public class CommunityFridge extends Location {
     public CommunityFridge() {
     }
 
-    //constructor
+    //Parameterized constructor
     public CommunityFridge(int currentStock, int maxCapacity, String locationId, String name, String address, String openingHours, String area) {
         super(locationId, name, address, openingHours, area);
         this.currentStock = currentStock;
         this.maxCapacity = maxCapacity;
     }
 
-    //setetr ans getter
+    //setetrs and getters
     public int getCurrentStock() {
         return currentStock;
     }
@@ -54,18 +56,18 @@ public class CommunityFridge extends Location {
         }
     }
     
-    //check capacity
+    //check fridge capacity
     public String checkCapacity() {
         return "Current Stock: " + currentStock + "/ Max Capacity: " +maxCapacity;
     }
     
-    //low stock warning
+    //check if stock is low
     public boolean lowStockAlert(){
         return currentStock < 20;
        
     }
 
-    //display fridge details
+    //display community fridge details
     @Override
     public String toString() {
         return super.toString() + "currentStock=" + currentStock + ", maxCapacity=" + maxCapacity;
