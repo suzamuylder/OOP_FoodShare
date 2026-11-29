@@ -13,6 +13,7 @@ package foodshare.FoodBank;
 //Stores information shared by all Food Bank locations
 public class Location  {
     
+    //Encapsulation - location data is kept private
     private String locationId;
     private String name;
     private String address;
@@ -23,7 +24,7 @@ public class Location  {
     public Location() {
     }
 
-    //constructor
+    //Parameterized constructor used to create a Location object
     public Location(String locationId, String name, String address, String openingHours, String area) {
         this.locationId = locationId;
         this.name = name;
@@ -73,7 +74,8 @@ public class Location  {
         this.area = area;
     }
 
-    //returns all location details as a string
+    // Polymorphism
+    // Can be overridden by child classes to display additional information
     @Override
     public String toString() {
         return "Location{" + "locationId=" + locationId + ", name=" + name + ", address=" + address + ", openingHours=" + openingHours + ", area=" + area + '}';
