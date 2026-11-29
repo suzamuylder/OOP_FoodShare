@@ -9,6 +9,8 @@ package foodshare.FoodBank;
  * @author Nadia Rahman
  * StudentID: x25416202
  */
+//Parent class
+//Stores information shared by all Food Bank locations
 public class Location  {
     
     private String locationId;
