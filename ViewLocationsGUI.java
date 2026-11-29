@@ -16,7 +16,7 @@ public class ViewLocationsGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewLocationsGUI.class.getName());
     
-    //manager obj
+    //manager object
     private FoodBankManager manager;
 
     /**
@@ -32,6 +32,7 @@ public class ViewLocationsGUI extends javax.swing.JFrame {
         FoodShareTheme.apply(this);
         FoodShareTheme.styleTitle(titleLBL);
         FoodShareTheme.styleSecondary(backBTN);
+
     }
     
         //load locations into table
