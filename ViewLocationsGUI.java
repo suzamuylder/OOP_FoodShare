@@ -32,15 +32,6 @@ public class ViewLocationsGUI extends javax.swing.JFrame {
         FoodShareTheme.apply(this);
         FoodShareTheme.styleTitle(titleLBL);
         FoodShareTheme.styleSecondary(backBTN);
-        
-
-        locationTable.setBackground(java.awt.Color.WHITE);
-locationTable.setForeground(java.awt.Color.BLACK);
-
-locationsScrollPane.getViewport().setBackground(java.awt.Color.WHITE);
-
-locationTable.getTableHeader().setForeground(java.awt.Color.BLACK);
-        loadLocations();
     }
     
         //load locations into table
