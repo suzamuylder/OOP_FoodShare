@@ -6,17 +6,31 @@ package foodshare.requests;
 
 /**
  *
- * @author jisna jose, x24229253
+ * @author Jisna Jose
+ * Student ID: x24229253
  */
-public class ViewRequestsGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewRequestsGUI.class.getName());
+public class ViewRequestGUI extends javax.swing.JFrame {
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewRequestGUI.class.getName());
+    private RequestManager manager;
     /**
      * Creates new form ViewRequestGUI
      */
-    public ViewRequestsGUI() {
+    public ViewRequestGUI() {
         initComponents();
+        setLocationRelativeTo(null);  // open in the centre of the screen
+        manager = new RequestManager();
+        loadTable();   //DISPLAY all requests when the screen opens
+    }
+        
+        //DISPLAY - puts every request from the ArrayList into the table
+    private void loadTable() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) viewTable.getModel();
+        model.setRowCount(0);   //empty the table first
+        for (ParcelRequest request : manager.getRequests()) {
+            model.addRow(new Object[]{request.getRequestId(), request.getUserName(),
+                    request.getStatus(), request.getCollectionPoint()});
+        }
     }
 
     /**
@@ -28,26 +42,20 @@ public class ViewRequestsGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        titleLBL = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton4 = new javax.swing.JButton();
+        viewTable = new javax.swing.JTable();
+        searchBTN = new javax.swing.JButton();
+        updateStatusBTN = new javax.swing.JButton();
+        deleteBTN = new javax.swing.JButton();
+        backBTN = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("View Requests");
+        titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        titleLBL.setText("View Requests");
 
-        jButton1.setText("Search ");
-
-        jButton2.setText("Delete");
-
-        jButton3.setText("Back");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        viewTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -58,56 +66,114 @@ public class ViewRequestsGUI extends javax.swing.JFrame {
                 "Request ID", "User Name", "Status", "Collection Point"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(viewTable);
 
-        jButton4.setText("Update Status");
+        searchBTN.setText("SEARCH");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
+
+        updateStatusBTN.setText("UPDATE STATUS");
+        updateStatusBTN.addActionListener(this::updateStatusBTNActionPerformed);
+
+        deleteBTN.setText("DELETE");
+        deleteBTN.addActionListener(this::deleteBTNActionPerformed);
+
+        backBTN.setText("BACK");
+        backBTN.addActionListener(this::backBTNActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(62, 62, 62)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(146, 146, 146)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(116, 116, 116)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton3)))))
-                .addContainerGap(358, Short.MAX_VALUE))
+                        .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(updateStatusBTN)
+                        .addGap(18, 18, 18)
+                        .addComponent(deleteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(titleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(75, 75, 75))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {backBTN, deleteBTN, searchBTN, updateStatusBTN});
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(46, 46, 46)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(28, 28, 28)
+                .addComponent(titleLBL)
+                .addGap(53, 53, 53)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton4)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
-                .addContainerGap(297, Short.MAX_VALUE))
+                    .addComponent(searchBTN)
+                    .addComponent(updateStatusBTN)
+                    .addComponent(deleteBTN)
+                    .addComponent(backBTN))
+                .addGap(47, 47, 47))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-    new RequestsMenuGUI().setVisible(true);
-    this.dispose();        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+        // TODO add your handling code here:
+                String input = javax.swing.JOptionPane.showInputDialog(this, "Enter the Request ID to search:");
+        if (input == null) {
+            return;   //user pressed Cancel
+        }
+        try {
+            ParcelRequest request = manager.searchRequest(Integer.parseInt(input.trim()));
+            if (request == null) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Request not found.");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, request.toString()
+                        + "\nDietary: " + request.getDietaryRequirements()
+                        + "\nAllergies: " + request.getAllergies());
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Request ID must be a number.");
+        }
+       
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void updateStatusBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateStatusBTNActionPerformed
+        // TODO add your handling code here:
+        new UpdateRequestGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_updateStatusBTNActionPerformed
+
+    private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
+        // TODO add your handling code here:
+                 String input = javax.swing.JOptionPane.showInputDialog(this, "Enter the Request ID to delete:");
+        if (input == null) {
+            return;   //user pressed Cancel
+        }
+        try {
+            if (manager.deleteRequest(Integer.parseInt(input.trim()))) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Request deleted.");
+                loadTable();   //refresh the table
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Request not found.");
+            }
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Request ID must be a number.");
+        }
+    }//GEN-LAST:event_deleteBTNActionPerformed
+
+    private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
+        // TODO add your handling code here:
+        new RequestManagerGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -116,7 +182,7 @@ public class ViewRequestsGUI extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -131,16 +197,16 @@ public class ViewRequestsGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ViewRequestsGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new ViewRequestGUI().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton backBTN;
+    private javax.swing.JButton deleteBTN;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JButton searchBTN;
+    private javax.swing.JLabel titleLBL;
+    private javax.swing.JButton updateStatusBTN;
+    private javax.swing.JTable viewTable;
     // End of variables declaration//GEN-END:variables
 }

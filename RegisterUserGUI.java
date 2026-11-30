@@ -6,17 +6,20 @@ package foodshare.requests;
 
 /**
  *
- * @author jisna jose , x24229252
+ * @author Jisna Jose
+ * Student ID: x24229253
  */
 public class RegisterUserGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterUserGUI.class.getName());
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegisterUserGUI.class.getName());
+    private RequestManager manager; //handles the user list and file
     /**
      * Creates new form RegisterUserGUI
      */
     public RegisterUserGUI() {
         initComponents();
+        setLocationRelativeTo(null);  // open in the centre of the screen
+        manager = new RequestManager();
     }
 
     /**
@@ -28,121 +31,166 @@ public class RegisterUserGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        titleLBL = new javax.swing.JLabel();
+        userIdLBL = new javax.swing.JLabel();
+        nameLBL = new javax.swing.JLabel();
+        userTypeLBL = new javax.swing.JLabel();
+        familySizeLBL = new javax.swing.JLabel();
+        contactNumberLBL = new javax.swing.JLabel();
+        saveBTN = new javax.swing.JButton();
+        clearBTN = new javax.swing.JButton();
+        backBTN = new javax.swing.JButton();
+        userIdTF = new javax.swing.JTextField();
+        nameTF = new javax.swing.JTextField();
+        familySizeTF = new javax.swing.JTextField();
+        contactNumberTF = new javax.swing.JTextField();
+        userTypeCOMBO = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Register User");
+        titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        titleLBL.setText("Register User");
 
-        jLabel2.setText("Name");
+        userIdLBL.setText("User ID:");
 
-        jLabel3.setText("Family Size");
+        nameLBL.setText("Name:");
 
-        jLabel4.setText("User ID");
+        userTypeLBL.setText("User Type:");
 
-        jLabel5.setText("User Type");
+        familySizeLBL.setText("Family Size:");
 
-        jLabel6.setText("Contact Number");
+        contactNumberLBL.setText("Contact Number:");
 
-        jTextField1.setText("User ID");
+        saveBTN.setText("SAVE");
+        saveBTN.addActionListener(this::saveBTNActionPerformed);
 
-        jTextField2.setText("Name");
+        clearBTN.setText("CLEAR");
+        clearBTN.addActionListener(this::clearBTNActionPerformed);
 
-        jTextField3.setText("Family Size");
+        backBTN.setText("BACK");
+        backBTN.addActionListener(this::backBTNActionPerformed);
 
-        jTextField4.setText("Contact Number");
+        nameTF.addActionListener(this::nameTFActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Individual", "Family", " ", " " }));
-
-        jButton1.setText("Save");
-
-        jButton2.setText("Clear");
-
-        jButton3.setText("Back");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        userTypeCOMBO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Individual", "Family" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(42, 42, 42)
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(191, 191, 191)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField1)
-                    .addComponent(jTextField2)
-                    .addComponent(jTextField3)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
-                    .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(79, 79, 79)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(nameLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(userIdLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(saveBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 75, Short.MAX_VALUE)
+                        .addComponent(clearBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(backBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(userTypeLBL, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(familySizeLBL, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(contactNumberLBL))
+                .addGap(70, 70, 70)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
-                .addGap(57, 57, 57))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(contactNumberTF)
+                        .addComponent(userIdTF, javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(nameTF, javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(userTypeCOMBO, 0, 114, Short.MAX_VALUE)
+                        .addComponent(familySizeTF))
+                    .addComponent(titleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(192, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(43, 43, 43)
-                .addComponent(jLabel1)
-                .addGap(22, 22, 22)
+                .addGap(21, 21, 21)
+                .addComponent(titleLBL)
+                .addGap(29, 29, 29)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(userIdLBL)
+                    .addComponent(userIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(17, 17, 17)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel5)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(35, 35, 35)
-                        .addComponent(jButton2)))
-                .addGap(22, 22, 22)
+                    .addComponent(nameLBL)
+                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3))
-                .addContainerGap(219, Short.MAX_VALUE))
+                    .addComponent(userTypeLBL)
+                    .addComponent(userTypeCOMBO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(familySizeLBL)
+                    .addComponent(familySizeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(contactNumberLBL)
+                    .addComponent(contactNumberTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(38, 38, 38)
+                .addComponent(saveBTN)
+                .addGap(18, 18, 18)
+                .addComponent(clearBTN)
+                .addGap(18, 18, 18)
+                .addComponent(backBTN)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-    new RequestsMenuGUI().setVisible(true);
-    this.dispose();    // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void clearBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBTNActionPerformed
+        // TODO add your handling code here:
+        // empties all the fields
+		userIdTF.setText("");
+		nameTF.setText("");
+		familySizeTF.setText("");
+		contactNumberTF.setText("");
+        userTypeCOMBO.setSelectedIndex(0);
+    }//GEN-LAST:event_clearBTNActionPerformed
+
+    private void nameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nameTFActionPerformed
+
+    private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
+        // TODO add your handling code here:
+        new RequestManagerGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBTNActionPerformed
+
+    private void saveBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBTNActionPerformed
+         // TODO add your handling code here:
+        //read what the user typed
+        String name = nameTF.getText().trim();
+        String contact = contactNumberTF.getText().trim();
+        String type = (String) userTypeCOMBO.getSelectedItem();
+
+        //validation - all fields are required
+        if (userIdTF.getText().trim().isEmpty() || name.isEmpty() || contact.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please fill in User ID, Name and Contact Number.");
+            return;
+        }
+
+        try {
+            int userId = Integer.parseInt(userIdTF.getText().trim());
+
+            User user;   //polymorphism: can hold an Individual or a Family
+            if (type.equals("Family")) {
+                int familySize = Integer.parseInt(familySizeTF.getText().trim());
+                user = new Family(userId, name, contact, familySize);
+            } else {
+                user = new Individual(userId, name, contact);
+            }
+
+            manager.addUser(user);   //adds to the ArrayList and saves to the file
+            javax.swing.JOptionPane.showMessageDialog(this, "User saved: " + user.getName()
+                    + " (" + user.getUserType() + "), parcel size " + user.getParcelSize());
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "User ID and Family Size must be numbers.");
+        }
+  
+    }//GEN-LAST:event_saveBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -151,7 +199,7 @@ public class RegisterUserGUI extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -170,19 +218,19 @@ public class RegisterUserGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
+    private javax.swing.JButton backBTN;
+    private javax.swing.JButton clearBTN;
+    private javax.swing.JLabel contactNumberLBL;
+    private javax.swing.JTextField contactNumberTF;
+    private javax.swing.JLabel familySizeLBL;
+    private javax.swing.JTextField familySizeTF;
+    private javax.swing.JLabel nameLBL;
+    private javax.swing.JTextField nameTF;
+    private javax.swing.JButton saveBTN;
+    private javax.swing.JLabel titleLBL;
+    private javax.swing.JLabel userIdLBL;
+    private javax.swing.JTextField userIdTF;
+    private javax.swing.JComboBox<String> userTypeCOMBO;
+    private javax.swing.JLabel userTypeLBL;
     // End of variables declaration//GEN-END:variables
 }

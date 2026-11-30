@@ -4,20 +4,21 @@
  */
 package foodshare.requests;
 import foodshare.MainMenuGUI;
-
 /**
  *
- * @author jisna jose, x24229253
+ * @author Jisna Jose
+ * Student ID: x24229253
  */
-public class RequestsMenuGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RequestsMenuGUI.class.getName());
+public class RequestManagerGUI extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RequestManagerGUI.class.getName());
 
     /**
-     * Creates new form RequestMenuGUI
+     * Creates new form RequestManagerGUI
      */
-    public RequestsMenuGUI() {
+    public RequestManagerGUI() {
         initComponents();
+         setLocationRelativeTo(null);  // open in the centre of the screen
     }
 
     /**
@@ -29,93 +30,116 @@ public class RequestsMenuGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        titleLBL = new javax.swing.JLabel();
+        registerUserBTN = new javax.swing.JButton();
+        requestParcelBTN = new javax.swing.JButton();
+        viewRequestsBTN = new javax.swing.JButton();
+        updateStatusBTN = new javax.swing.JButton();
+        backBTN = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText(" Requests Manager");
+        titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        titleLBL.setText("Requests Manager");
 
-        jButton2.setText("Register User");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        registerUserBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        registerUserBTN.setText("Register User");
+        registerUserBTN.addActionListener(this::registerUserBTNActionPerformed);
 
-        jButton1.setText("Request Parcel");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        requestParcelBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        requestParcelBTN.setText("Request Parcel");
+        requestParcelBTN.addActionListener(this::requestParcelBTNActionPerformed);
 
-        jButton3.setText("View Requests");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        viewRequestsBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        viewRequestsBTN.setText("View Requests");
+        viewRequestsBTN.addActionListener(this::viewRequestsBTNActionPerformed);
 
-        jButton4.setText("Update Status");
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        updateStatusBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        updateStatusBTN.setText("Update Status");
+        updateStatusBTN.addActionListener(this::updateStatusBTNActionPerformed);
 
-        jButton5.setText("Back");
-        jButton5.addActionListener(this::jButton5ActionPerformed);
+        backBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        backBTN.setText("BACK");
+        backBTN.addActionListener(this::backBTNActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(113, 113, 113)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jButton5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(204, Short.MAX_VALUE))
+                .addGap(135, 135, 135)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(registerUserBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(127, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(viewRequestsBTN, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(updateStatusBTN, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(requestParcelBTN, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(154, 154, 154)
+                .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(173, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(titleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {registerUserBTN, requestParcelBTN, updateStatusBTN, viewRequestsBTN});
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jLabel1)
-                .addGap(31, 31, 31)
-                .addComponent(jButton2)
+                .addGap(23, 23, 23)
+                .addComponent(titleLBL)
+                .addGap(40, 40, 40)
+                .addComponent(registerUserBTN)
                 .addGap(18, 18, 18)
-                .addComponent(jButton1)
+                .addComponent(requestParcelBTN)
                 .addGap(18, 18, 18)
-                .addComponent(jButton3)
+                .addComponent(viewRequestsBTN)
                 .addGap(18, 18, 18)
-                .addComponent(jButton4)
-                .addGap(26, 26, 26)
-                .addComponent(jButton5)
-                .addContainerGap(97, Short.MAX_VALUE))
+                .addComponent(updateStatusBTN)
+                .addGap(42, 42, 42)
+                .addComponent(backBTN)
+                .addContainerGap(23, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-    new RegisterUserGUI().setVisible(true); 
-    this.dispose();// TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void registerUserBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerUserBTNActionPerformed
+        // TODO add your handling code here:
+        new RegisterUserGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_registerUserBTNActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-    new RequestParcelGUI().setVisible(true); 
-    this.dispose();// TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void requestParcelBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_requestParcelBTNActionPerformed
+        // TODO add your handling code here:
+         new RequestParcelGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_requestParcelBTNActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-    new ViewRequestsGUI().setVisible(true);
-    this.dispose();     // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void viewRequestsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewRequestsBTNActionPerformed
+        // TODO add your handling code here:
+        new ViewRequestGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_viewRequestsBTNActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-    new UpdateStatusGUI().setVisible(true);
-    this.dispose();    // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+    private void updateStatusBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateStatusBTNActionPerformed
+        // TODO add your handling code here:
+        new UpdateRequestGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_updateStatusBTNActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-    new MainMenuGUI().setVisible(true);
-    this.dispose();   // TODO add your handling code here:
-    }//GEN-LAST:event_jButton5ActionPerformed
+    private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
+        // TODO add your handling code here:
+        new MainMenuGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -124,7 +148,7 @@ public class RequestsMenuGUI extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -139,15 +163,15 @@ public class RequestsMenuGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new RequestsMenuGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new RequestManagerGUI().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton backBTN;
+    private javax.swing.JButton registerUserBTN;
+    private javax.swing.JButton requestParcelBTN;
+    private javax.swing.JLabel titleLBL;
+    private javax.swing.JButton updateStatusBTN;
+    private javax.swing.JButton viewRequestsBTN;
     // End of variables declaration//GEN-END:variables
 }

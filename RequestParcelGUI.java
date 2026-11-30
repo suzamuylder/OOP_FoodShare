@@ -6,17 +6,21 @@ package foodshare.requests;
 
 /**
  *
- * @author jisna jose, x24229253
+ * @author Jisna Jose
+ * Student ID: x24229253
  */
 public class RequestParcelGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RequestParcelGUI.class.getName());
 
-    /**
-     * Creates new form RequestParcelGUI
-     */
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RequestParcelGUI.class.getName());
+    private RequestManager manager; //handles the requests list and file
+
+    
+     // Creates new form RequestParcelGUI
+     
     public RequestParcelGUI() {
         initComponents();
+        setLocationRelativeTo(null);  // open in the centre of the screen
+        manager = new RequestManager();
     }
 
     /**
@@ -28,123 +32,171 @@ public class RequestParcelGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        CollectionPoint = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        titleLBL = new javax.swing.JLabel();
+        requestIdLBL = new javax.swing.JLabel();
+        userNameLBL = new javax.swing.JLabel();
+        collectionPointLBL = new javax.swing.JLabel();
+        dietaryRequirementsLBL = new javax.swing.JLabel();
+        allergiesLBL = new javax.swing.JLabel();
+        submitBTN = new javax.swing.JButton();
+        clearBTN = new javax.swing.JButton();
+        backBTN = new javax.swing.JButton();
+        requestIdTF = new javax.swing.JTextField();
+        userNameTF = new javax.swing.JTextField();
+        collectionPointCOMBO = new javax.swing.JComboBox<>();
+        dietaryRequirementsTF = new javax.swing.JTextField();
+        allergiesTF = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Request Parcel");
+        titleLBL.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        titleLBL.setText("Request Parcel");
 
-        jLabel3.setText("Request ID");
+        requestIdLBL.setText("Request ID:");
 
-        jLabel4.setText("User Name");
+        userNameLBL.setText("User Name:");
 
-        jLabel5.setText("Collection Point");
+        collectionPointLBL.setText("Collection Point:");
 
-        jLabel6.setText("Dietary Requirements");
+        dietaryRequirementsLBL.setText("Dietary Requirements:");
 
-        jLabel7.setText("Allergies");
+        allergiesLBL.setText("Allergies:");
 
-        jTextField1.setText("Request ID");
+        submitBTN.setText("SUBMIT");
+        submitBTN.addActionListener(this::submitBTNActionPerformed);
 
-        jTextField2.setText("User Name");
+        clearBTN.setText("CLEAR");
+        clearBTN.addActionListener(this::clearBTNActionPerformed);
 
-        jTextField3.setText("Dietary Requirements");
+        backBTN.setText("BACK");
+        backBTN.addActionListener(this::backBTNActionPerformed);
 
-        jTextField4.setText("Allergies");
-
-        CollectionPoint.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Food Bank", "Community Fridge" }));
-
-        jButton1.setText("Submit");
-
-        jButton2.setText("Clear");
-
-        jButton3.setText("Back");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        collectionPointCOMBO.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Food Bank ", "Community Fridge" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(93, 93, 93)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(65, 65, 65)
+                        .addGap(32, 32, 32)
+                        .addComponent(submitBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(clearBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton1)
-                                .addGap(36, 36, 36)
-                                .addComponent(jButton2)
-                                .addGap(49, 49, 49)
-                                .addComponent(jButton3))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(CollectionPoint, javax.swing.GroupLayout.Alignment.LEADING, 0, 0, Short.MAX_VALUE)
-                                .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jTextField4, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING))))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(406, Short.MAX_VALUE))
+                            .addComponent(collectionPointLBL)
+                            .addComponent(dietaryRequirementsLBL)
+                            .addComponent(allergiesLBL)
+                            .addComponent(userNameLBL)
+                            .addComponent(requestIdLBL))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(collectionPointCOMBO, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dietaryRequirementsTF)
+                            .addComponent(allergiesTF)
+                            .addComponent(userNameTF)
+                            .addComponent(requestIdTF))))
+                .addGap(52, 52, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(titleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {backBTN, clearBTN, submitBTN});
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(85, 85, 85)
+                .addGap(21, 21, 21)
+                .addComponent(titleLBL)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(22, 22, 22)
+                    .addComponent(requestIdLBL)
+                    .addComponent(requestIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(46, 46, 46)
-                .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(CollectionPoint, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(82, 82, 82)
+                    .addComponent(userNameLBL)
+                    .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(57, 57, 57)
+                    .addComponent(collectionPointLBL)
+                    .addComponent(collectionPointCOMBO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(39, 39, 39)
+                    .addComponent(dietaryRequirementsLBL)
+                    .addComponent(dietaryRequirementsTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(41, 41, 41)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
-                .addContainerGap(138, Short.MAX_VALUE))
+                    .addComponent(allergiesLBL)
+                    .addComponent(allergiesTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(submitBTN)
+                    .addComponent(backBTN)
+                    .addComponent(clearBTN))
+                .addGap(39, 39, 39))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-    new RequestsMenuGUI().setVisible(true);
-    this.dispose();   // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
+        // TODO add your handling code here:
+        new RequestManagerGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBTNActionPerformed
+
+    private void submitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBTNActionPerformed
+         // TODO add your handling code here:
+        //read what the user typed
+        String userName = userNameTF.getText().trim();
+        String collectionPoint = (String) collectionPointCOMBO.getSelectedItem();
+        String dietary = dietaryRequirementsTF.getText().trim();
+        String allergies = allergiesTF.getText().trim();
+
+        //validation
+        if (requestIdTF.getText().trim().isEmpty() || userName.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please fill in Request ID and User Name.");
+            return;
+        }
+
+        //the user must be registered first
+        User user = manager.searchUserByName(userName);
+        if (user == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No registered user called " + userName + ". Please register first.");
+            return;
+        }
+
+        try {
+            int requestId = Integer.parseInt(requestIdTF.getText().trim());
+
+            //every new request starts as Pending
+            ParcelRequest request = new ParcelRequest(requestId, userName, collectionPoint, dietary, allergies, "Pending");
+            manager.addRequest(request);   //adds to the ArrayList and saves to the file
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Request " + requestId + " submitted for " + userName
+                    + ". Parcel size: " + user.getParcelSize());
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Request ID must be a number.");
+        }
+    }//GEN-LAST:event_submitBTNActionPerformed
+
+    private void clearBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBTNActionPerformed
+        // TODO add your handling code here:
+        // empties all the fields
+		requestIdTF.setText("");
+		userNameTF.setText("");
+		collectionPointCOMBO.setSelectedIndex(0);
+		dietaryRequirementsTF.setText("");
+        allergiesTF.setText("");
+    }//GEN-LAST:event_clearBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -153,7 +205,7 @@ public class RequestParcelGUI extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -172,19 +224,20 @@ public class RequestParcelGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> CollectionPoint;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
+    private javax.swing.JLabel allergiesLBL;
+    private javax.swing.JTextField allergiesTF;
+    private javax.swing.JButton backBTN;
+    private javax.swing.JButton clearBTN;
+    private javax.swing.JComboBox<String> collectionPointCOMBO;
+    private javax.swing.JLabel collectionPointLBL;
+    private javax.swing.JLabel dietaryRequirementsLBL;
+    private javax.swing.JTextField dietaryRequirementsTF;
+    private javax.swing.JLabel requestIdLBL;
+    private javax.swing.JTextField requestIdTF;
+    private javax.swing.JButton submitBTN;
+    private javax.swing.JLabel titleLBL;
+    private javax.swing.JLabel userNameLBL;
+    private javax.swing.JTextField userNameTF;
     // End of variables declaration//GEN-END:variables
 }
+
