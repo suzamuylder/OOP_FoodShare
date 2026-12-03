@@ -33,6 +33,8 @@ public class ViewLocationsGUI extends javax.swing.JFrame {
         FoodShareTheme.styleTitle(titleLBL);
         FoodShareTheme.styleSecondary(backBTN);
 
+        loadLocations();
+
     }
     
         //load locations into table
