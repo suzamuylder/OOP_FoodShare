@@ -4,6 +4,8 @@
  */
 package foodshare.requests;
 
+import foodshare.FoodShareTheme;
+
 /**
  *
  * @author Jisna Jose
@@ -20,6 +22,10 @@ public class UpdateRequestGUI extends javax.swing.JFrame {
         initComponents();
          setLocationRelativeTo(null);  // open in the centre of the screen
           manager = new RequestManager();
+          
+          FoodShareTheme.apply(this);
+        FoodShareTheme.styleTitle(titleLBL);
+        FoodShareTheme.styleSecondary(backBTN);
     }
 
     /**
@@ -78,8 +84,8 @@ public class UpdateRequestGUI extends javax.swing.JFrame {
                 .addContainerGap(98, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(titleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(52, 52, 52))
+                .addComponent(titleLBL)
+                .addGap(90, 90, 90))
         );
 
         layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {backBTN, updateBTN});

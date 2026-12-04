@@ -4,6 +4,8 @@
  */
 package foodshare.requests;
 
+import foodshare.FoodShareTheme;
+
 /**
  *
  * @author Jisna Jose
@@ -20,6 +22,11 @@ public class RegisterUserGUI extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);  // open in the centre of the screen
         manager = new RequestManager();
+        
+        FoodShareTheme.apply(this);
+        FoodShareTheme.styleTitle(titleLBL);
+        FoodShareTheme.styleSecondary(backBTN);
+        FoodShareTheme.styleSecondary(clearBTN);
     }
 
     /**

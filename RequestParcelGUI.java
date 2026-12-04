@@ -4,6 +4,10 @@
  */
 package foodshare.requests;
 
+import foodshare.FoodShareTheme;
+import foodshare.foodbank.FoodBankManager;
+import foodshare.foodbank.Location;
+
 /**
  *
  * @author Jisna Jose
@@ -21,6 +25,20 @@ public class RequestParcelGUI extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);  // open in the centre of the screen
         manager = new RequestManager();
+        
+                //Section B link: show the locations saved in Nadia's section
+        FoodBankManager foodBankManager = new FoodBankManager();   //loads her locations from her file
+        if (!foodBankManager.getLocations().isEmpty()) {           //if there are none yet, keep the default options
+            collectionPointCOMBO.removeAllItems();                 //remove "Food Bank" and "Community Fridge"
+            for (Location location : foodBankManager.getLocations()) {
+                collectionPointCOMBO.addItem(location.getLocationId() + " - " + location.getName());
+            }
+        }
+        
+        FoodShareTheme.apply(this);
+        FoodShareTheme.styleTitle(titleLBL);
+        FoodShareTheme.styleSecondary(backBTN);
+        FoodShareTheme.styleSecondary(clearBTN);
     }
 
     /**
@@ -104,7 +122,7 @@ public class RequestParcelGUI extends javax.swing.JFrame {
                 .addGap(52, 52, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(titleLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(titleLBL)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
